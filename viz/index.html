@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sales Data Visualization</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    #chartContainer {
+      position: relative;
+      height: 500px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Monthly Sales Visualization (2025)</h1>
+  <p>Interactive bar chart showing sales for Alpha, Beta, and Gamma products over January to March 2025. Click legend to toggle series.</p>
+  <div id="chartContainer">
+    <canvas id="salesChart"></canvas>
+  </div>
+  <script>
+    const data = {
+      labels: ['January 2025', 'February 2025', 'March 2025'],
+      datasets: [{
+        label: 'Alpha',
+        data: [120, 150, 170],
+        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+        borderColor: 'rgba(255, 99, 132, 1)',
+        borderWidth: 1
+      }, {
+        label: 'Beta',
+        data: [80, 60, 95],
+        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+        borderColor: 'rgba(54, 162, 235, 1)',
+        borderWidth: 1
+      }, {
+        label: 'Gamma',
+        data: [45, 70, 55],
+        backgroundColor: 'rgba(75, 192, 192, 0.7)',
+        borderColor: 'rgba(75, 192, 192, 1)',
+        borderWidth: 1
+      }]
+    };
+
+    const config = {
+      type: 'bar',
+      data: data,
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          intersect: false,
+        },
+        scales: {
+          x: {
+            stacked: false,
+          },
+          y: {
+            stacked: false,
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'Sales'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+          },
+          title: {
+            display: true,
+            text: 'Sales by Product and Month'
+          }
+        }
+      }
+    };
+
+    const ctx = document.getElementById('salesChart').getContext('2d');
+    new Chart(ctx, config);
+  </script>
+</body>
+</html>
